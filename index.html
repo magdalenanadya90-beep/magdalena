@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magdalena Nadya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #f2d4d7;
+      --blush:   #fce8e8;
+      --cream:   #fdf6f0;
+      --sage:    #d4e2d4;
+      --mauve:   #c9a9b4;
+      --deep:    #6b4c5e;
+      --text:    #3d2b35;
+      --muted:   #9a7a87;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(253,246,240,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rose);
+      display: flex; justify-content: center; gap: 2.5rem;
+      padding: 1rem 2rem;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--deep); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: linear-gradient(160deg, var(--blush) 0%, var(--cream) 60%, var(--sage) 100%);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+      opacity: 0.5;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
+      opacity: 0.6;
+    }
+
+    .avatar-wrap {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 8px 32px rgba(107,76,94,0.18);
+      overflow: hidden;
+      margin-bottom: 1.8rem;
+      background: var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 300;
+      color: var(--deep);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .tagline {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tagline span { margin: 0 0.4rem; color: var(--mauve); }
+
+    .hero-btn {
+      margin-top: 2.5rem;
+      display: inline-block;
+      padding: 0.75rem 2.2rem;
+      border: 1.5px solid var(--mauve);
+      border-radius: 50px;
+      color: var(--deep);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      transition: all 0.3s;
+    }
+    .hero-btn:hover {
+      background: var(--mauve);
+      color: white;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 300;
+      color: var(--deep);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 680px;
+      line-height: 1.9;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--blush); max-width: 100%; padding: 5rem 2rem; }
+    #skills .inner { max-width: 860px; margin: 0 auto; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .skill-pill {
+      background: white;
+      border: 1px solid var(--rose);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.88rem;
+      color: var(--deep);
+      display: flex; align-items: center; gap: 0.6rem;
+      box-shadow: 0 2px 8px rgba(107,76,94,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-pill:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(107,76,94,0.12); }
+    .skill-pill::before { content: '✦'; color: var(--mauve); font-size: 0.7rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--cream); }
+    .exp-group-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--mauve);
+      margin: 2.5rem 0 1.2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--rose);
+    }
+    .exp-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--rose);
+      box-shadow: 0 2px 12px rgba(107,76,94,0.05);
+      transition: transform 0.2s;
+    }
+    .exp-card:hover { transform: translateY(-2px); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; }
+    .exp-org { font-weight: 500; font-size: 1rem; color: var(--deep); }
+    .exp-location { font-size: 0.8rem; color: var(--muted); }
+    .exp-role { font-size: 0.85rem; color: var(--mauve); letter-spacing: 0.05em; margin: 0.3rem 0 0.1rem; }
+    .exp-date { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+    .exp-card ul { margin-top: 0.8rem; padding-left: 1.2rem; }
+    .exp-card ul li { font-size: 0.88rem; color: #5a4550; margin-bottom: 0.4rem; line-height: 1.6; }
+    .edu-meta { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 0.8rem; }
+    .edu-skills { font-size: 0.82rem; color: var(--mauve); margin-top: 0.8rem; font-style: italic; }
+
+    /* ── FUN FACTS ── */
+    #fun { background: linear-gradient(135deg, var(--sage) 0%, var(--blush) 100%); max-width: 100%; padding: 5rem 2rem; }
+    #fun .inner { max-width: 860px; margin: 0 auto; }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .fact-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--deep);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 2px 12px rgba(107,76,94,0.08);
+      transition: transform 0.2s;
+    }
+    .fact-card:hover { transform: translateY(-4px); }
+    .fact-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.6rem; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--mauve);
+      color: var(--deep);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.3s;
+    }
+    .contact-link:hover { background: var(--mauve); color: white; border-color: var(--mauve); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rose);
+    }
+
+    /* ── DIVIDER ── */
+    .petal-divider {
+      text-align: center;
+      color: var(--mauve);
+      font-size: 1.2rem;
+      letter-spacing: 0.5rem;
+      padding: 1rem 0;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#fun">Fun Facts</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="avatar-wrap">
+      <img src="Magda - formal.jpg" alt="Magdalena Nadya" onerror="this.style.display='none'; this.parentElement.innerHTML='🌸'"/>
+    </div>
+    <h1>Magdalena Nadya</h1>
+    <p class="tagline">
+      Youth Networker <span>·</span> SRHRJ Enthusiast <span>·</span> Meaningful Youth Engagement Contributor
+    </p>
+    <a href="#about" class="hero-btn">Discover More</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <p class="about-text">
+      Bachelor's graduate in Ocean Engineering from Sepuluh Nopember Institute of Technology (ITS) with strong analytical, project coordination, and program management skills. My engineering training developed my abilities in data interpretation, technical documentation, and structured problem-solving, which I have complemented with experience in youth and regional program coordination. I have facilitated multi-country consultations, managed timelines and resources, and supported inclusive and meaningful participation of young people in advocacy and capacity-building initiatives.
+    </p>
+  </section>
+
+  <div class="petal-divider">✦ ✦ ✦</div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="inner">
+      <p class="section-label">What I Bring</p>
+      <h2 class="section-title">Skills &amp; Passions</h2>
+      <div class="skills-grid">
+        <div class="skill-pill">Analytical thinking &amp; problem-solving</div>
+        <div class="skill-pill">Data interpretation &amp; technical documentation</div>
+        <div class="skill-pill">Project coordination &amp; program management</div>
+        <div class="skill-pill">Timeline &amp; resource management</div>
+        <div class="skill-pill">Multi-country consultation facilitation</div>
+        <div class="skill-pill">Youth engagement &amp; capacity-building</div>
+        <div class="skill-pill">Inclusive advocacy programming</div>
+        <div class="skill-pill">Cross-functional stakeholder coordination</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="petal-divider">✦ ✦ ✦</div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">My Journey</p>
+    <h2 class="section-title">Experience &amp; Education</h2>
+
+    <h3 class="exp-group-title">Education</h3>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">Institut Teknologi Sepuluh Nopember</div>
+          <div class="exp-location">Surabaya, East Java</div>
+          <div class="exp-role">Bachelor of Ocean Engineering</div>
+        </div>
+        <div class="exp-date">July 2018 – Mar 2023</div>
+      </div>
+      <p class="edu-meta">GPA: 3.35 / 4.00</p>
+      <ul>
+        <li>Final Project: <em>Analysis of Dredging Method Selection in the Case of a Busy Pier in the Madura Strait</em></li>
+        <li>Conducted a technical assessment comparing dredging methods for an active port environment, evaluating operational constraints, sediment characteristics, cost, and environmental impacts.</li>
+        <li>Developed data-driven recommendations to support efficient and safe port operations.</li>
+        <li>Strengthened skills in data processing, budgeting, and evidence-based decision-making.</li>
+      </ul>
+      <p class="edu-skills">Skills: Financial Analysis · Project Management · Time &amp; Cost Management · AutoCAD · Microsoft Office</p>
+    </div>
+
+    <h3 class="exp-group-title">Work Experience</h3>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">IPPF ESEAOR</div>
+          <div class="exp-location">Kuala Lumpur, Malaysia</div>
+          <div class="exp-role">Youth Network Officer</div>
+        </div>
+        <div class="exp-date">Oct 2023 – Present</div>
+      </div>
+      <ul>
+        <li>Advancing youth-centred action across the region by strengthening meaningful youth participation and fostering collaboration within a global community of young advocates across the Federation.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">Savy Amira</div>
+          <div class="exp-location">Surabaya, East Java</div>
+          <div class="exp-role">Young Activist</div>
+        </div>
+        <div class="exp-date">June 2022 – June 2023</div>
+      </div>
+      <ul>
+        <li>Assisted in preparing donor proposals and conducting donor research while adhering to organizational SOPs, ethical standards, and safeguarding policies.</li>
+        <li>Supported EMPower Project activities and worked with the Protection and Advocacy Team on case assistance.</li>
+        <li>Coordinated with all internal divisions and contributed to community outreach.</li>
+      </ul>
+    </div>
+
+    <h3 class="exp-group-title">Organizational Experience</h3>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">Women@DIOR &amp; UNESCO</div>
+          <div class="exp-location">Surabaya, East Java</div>
+          <div class="exp-role">Mentee</div>
+        </div>
+        <div class="exp-date">Mar 2023 – Mar 2024</div>
+      </div>
+      <ul>
+        <li>Participated in a unique international mentorship program dedicated to young women, built on House of Dior's expertise in transmission of knowledge and skills.</li>
+        <li>Attended meetings with mentor and shared experiences with fellow mentees.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">Youth SRHR Network – YSNAP</div>
+          <div class="exp-location">Surabaya, East Java</div>
+          <div class="exp-role">Chairperson</div>
+        </div>
+        <div class="exp-date">Sep 2022 – Nov 2023</div>
+      </div>
+      <ul>
+        <li>Led a network of youth volunteers from Member Associations and Collaborative Partners across ESEAOR.</li>
+        <li>Managed organizational operations and strengthened the youth network across the region.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">Indonesian Planned Parenthood Association (IPPA)</div>
+          <div class="exp-location">Surabaya, East Java</div>
+          <div class="exp-role">Youth Representative</div>
+        </div>
+        <div class="exp-date">Oct 2020 – Nov 2023</div>
+      </div>
+      <ul>
+        <li>Managed the management secretariat, mediated conflicts, and participated in key activities including special nomination commissions and AoA &amp; Bylaws teams.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-org">BSO OORC HIMATEKLA ITS</div>
+          <div class="exp-location">Surabaya, East Java</div>
+          <div class="exp-role">Finance Secretary &amp; Expert Staff (Information Media)</div>
+        </div>
+        <div class="exp-date">Feb 2020 – Feb 2022</div>
+      </div>
+      <ul>
+        <li>Managed financial records, budgeting, expense reports, and transparent financial processes.</li>
+        <li>Developed communication materials and maintained digital platforms to enhance member engagement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="petal-divider">✦ ✦ ✦</div>
+
+  <!-- FUN FACTS -->
+  <section id="fun">
+    <div class="inner">
+      <p class="section-label">A Little More</p>
+      <h2 class="section-title">Fun Facts</h2>
+      <div class="facts-grid">
+        <div class="fact-card"><span class="fact-emoji">📚</span>Every new city I visit, I always find a bookstore</div>
+        <div class="fact-card"><span class="fact-emoji">🎶</span>I can play two instruments</div>
+        <div class="fact-card"><span class="fact-emoji">💃🏻</span>I love dancing</div>
+        <div class="fact-card"><span class="fact-emoji">🧲</span>I collect vintage fridge magnets</div>
+        <div class="fact-card"><span class="fact-emoji">🧩</span>I love mathematics and chemistry</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="petal-divider">✦ ✦ ✦</div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Say Hello</h2>
+    <div class="contact-links">
+      <a class="contact-link" href="https://www.linkedin.com/in/magdalenanadya" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with 🌸 · Magdalena Nadya © 2025</p>
+  </footer>
+
+</body>
+</html>
